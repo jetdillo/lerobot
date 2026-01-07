@@ -41,10 +41,14 @@ class LeKiwiHost:
         self.zmq_context = zmq.Context()
         self.zmq_cmd_socket = self.zmq_context.socket(zmq.PULL)
         self.zmq_cmd_socket.setsockopt(zmq.CONFLATE, 1)
+        #set LINGER to 0 for immediate teardown and buffer flush
+        self.zmq_cmd_socket.setsockopt(zmq.LINGER,0)
         self.zmq_cmd_socket.bind(f"tcp://*:{config.port_zmq_cmd}")
 
         self.zmq_observation_socket = self.zmq_context.socket(zmq.PUSH)
         self.zmq_observation_socket.setsockopt(zmq.CONFLATE, 1)
+        #set LINGER to 0 for immediate teardown and buffer flush
+        self.zmq_cmd_socket.setsockopt(zmq.LINGER,0)
         self.zmq_observation_socket.bind(f"tcp://*:{config.port_zmq_observations}")
 
         self.connection_time_s = config.connection_time_s
